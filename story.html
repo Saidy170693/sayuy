@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story — Oshi Zambia Now</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.story-section { padding:100px 0; }
+.story-section + .story-section { border-top:1px solid rgba(255,255,255,0.07); }
+.story-alt { background:#1e2220; }
+.story-two-col { display:grid; grid-template-columns:1fr 1.2fr; gap:80px; align-items:center; }
+.story-two-col.flip { grid-template-columns:1.2fr 1fr; }
+.story-image-block { position:relative; }
+.story-img { width:100%; height:500px; background-size:cover; background-position:center; }
+.story-flag-bar { height:4px; display:flex; }
+.story-flag-bar div { flex:1; }
+.sfb-green  { background:#198A3A; }
+.sfb-red    { background:#C1272D; }
+.sfb-black  { background:#222; }
+.sfb-orange { background:#E87722; flex:0.4 !important; }
+.story-img-num { position:absolute; bottom:-16px; right:-16px; font-family:'Cormorant Garamond',serif; font-size:6rem; font-weight:300; color:rgba(25,138,58,0.1); line-height:1; pointer-events:none; }
+.story-text-block { color:#fff; }
+.story-label { font-size:0.62rem; letter-spacing:0.35em; text-transform:uppercase; color:#2CB554; display:block; margin-bottom:16px; }
+.story-text-block h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(1.9rem,3vw,2.7rem); font-weight:300; color:#fff; line-height:1.15; margin-bottom:28px; }
+.story-text-block h2 em { font-style:italic; color:#F5A352; }
+.story-pull-quote { border-left:3px solid #198A3A; padding:20px 28px; margin:28px 0; background:rgba(25,138,58,0.08); }
+.story-pull-quote p { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-style:italic; color:#fff; line-height:1.55; }
+.story-pull-quote cite { display:block; margin-top:10px; font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:#2CB554; font-style:normal; }
+.story-p { font-size:0.9rem; color:rgba(255,255,255,0.92); line-height:1.9; margin-bottom:16px; }
+.story-p em { color:#2CB554; font-style:italic; font-family:'Cormorant Garamond',serif; }
+.vision-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px; }
+.vision-card { border:1px solid rgba(255,255,255,0.1); padding:22px; background:rgba(255,255,255,0.03); }
+.vision-card h4 { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:#2CB554; margin-bottom:10px; }
+.vision-card p { font-size:0.82rem; color:rgba(255,255,255,0.85); line-height:1.75; }
+.experience-center { max-width:760px; margin:0 auto; text-align:center; }
+.experience-center h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3.5vw,3.2rem); font-weight:300; color:#fff; margin:16px 0 28px; }
+.experience-center h2 em { font-style:italic; color:#F5A352; }
+.experience-center p { font-size:0.9rem; color:rgba(255,255,255,0.9); line-height:1.9; margin-bottom:20px; }
+@media(max-width:900px){
+  .story-two-col,.story-two-col.flip { grid-template-columns:1fr; gap:28px; direction:ltr; }
+  .story-img { height:240px; }
+  .story-section { padding:56px 0; }
+  .vision-grid { grid-template-columns:1fr; gap:12px; }
+  .story-text-block h2 { font-size:1.75rem; margin-bottom:20px; }
+  .story-p { font-size:0.88rem; line-height:1.8; }
+  .story-pull-quote { padding:16px 20px; }
+  .story-pull-quote p { font-size:1.1rem; }
+  .experience-center h2 { font-size:1.75rem; }
+  .experience-center p { font-size:0.88rem; }
+}
+@media(max-width:480px){
+  .story-section { padding:44px 0; }
+  .story-img { height:200px; }
+  .story-text-block h2 { font-size:1.55rem; }
+  .story-pull-quote { margin:20px 0; }
+  .vision-card { padding:18px; }
+}
+</style>
+</head>
+<body>
+
+<div id="lang-banner">
+  <div class="banner-left">
+    <div class="flag-strip"><span class="fs-green"></span><span class="fs-red"></span><span class="fs-black"></span><span class="fs-orange"></span></div>
+    <a href="index.html" class="banner-logo">Oshi <span>Zambia</span> Now</a>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn" onclick="setLang('nl')" id="btn-nl">NL</button>
+    <button class="lang-btn" onclick="setLang('de')" id="btn-de">DE</button>
+    <button class="lang-btn" onclick="setLang('fr')" id="btn-fr">FR</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+</div>
+
+<nav id="main-nav">
+  <ul class="nav-links">
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="story.html" class="active">Story</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="travel-info.html">Travel Info</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Plan Your Safari</a></li>
+  </ul>
+  <button class="nav-hamburger" id="nav-burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile-menu" id="nav-mobile">
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="story.html">Story</a>
+  <a href="faq.html">FAQ</a>
+  <a href="travel-info.html">Travel Info</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg" style="background-image:url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1800&q=80')"></div>
+  <div class="page-header-overlay"></div>
+  <div class="page-header-accent"></div>
+  <div class="page-header-content">
+    <p class="page-header-eyebrow">The Founder</p>
+    <h1>My <em>Story</em></h1>
+    <p>How Oshi Zambia Now  came to be.</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- The Origin -->
+  <section class="story-section">
+    <div class="container">
+      <div class="story-two-col">
+        <div class="story-image-block">
+          <div class="story-flag-bar"><div class="sfb-green"></div><div class="sfb-red"></div><div class="sfb-black"></div><div class="sfb-orange"></div></div>
+          <div class="story-img" style="background-image:url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=900&q=80')"></div>
+          <div class="story-img-num">01</div>
+        </div>
+        <div class="story-text-block">
+          <span class="story-label">The Origin</span>
+          <h2>A conversation that <em>confirmed</em> everything</h2>
+          <div class="story-pull-quote">
+            <p>"Zambia is considered one of the most exclusive safari destinations, yet it remains largely unexplored. If you are going to start something, call it Zambia Now."</p>
+            <cite>— Dutch mentor, 20 years travelling Africa</cite>
+          </div>
+          <p class="story-p">That moment stayed with me. Not because it planted a new seed, but because it confirmed one that was already growing.</p>
+          <p class="story-p">Oshi Zambia Now  was born from that single conversation. A commitment to introduce the world to the Interior of Africa through the eyes of someone who truly knows it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Journey -->
+  <section class="story-section story-alt">
+    <div class="container">
+      <div class="story-two-col flip">
+        <div class="story-text-block">
+          <span class="story-label">The Journey</span>
+          <h2>Years of meeting the <em>world</em> in Cape Winelands</h2>
+          <p class="story-p">As a Zambian with a background in hospitality and experience as a guesthouse manager and in restaurant service, I spent years working in Franschhoek, Cape Winelands, welcoming guests from many different nationalities.</p>
+          <p class="story-p">Time and again, people were surprised to meet someone from Zambia, and even more surprised by how little they knew about our country's extraordinary wildlife, vast landscapes, and rich cultural heritage.</p>
+          <p class="story-p">I often found myself sharing Zambia's beauty: the thunderous power of Victoria Falls, the abundant wildlife of South Luangwa, and the breathtaking river landscapes of the Lower Zambezi.</p>
+          <p class="story-p">That conversation did not create the vision. It confirmed it.</p>
+        </div>
+        <div class="story-image-block">
+          <div class="story-flag-bar"><div class="sfb-red"></div><div class="sfb-green"></div><div class="sfb-black"></div><div class="sfb-orange"></div></div>
+          <div class="story-img" style="background-image:url('https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=900&q=80')"></div>
+          <div class="story-img-num">02</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Vision -->
+  <section class="story-section">
+    <div class="container">
+      <div class="story-two-col">
+        <div class="story-image-block">
+          <div class="story-flag-bar"><div class="sfb-orange"></div><div class="sfb-green"></div><div class="sfb-black"></div><div class="sfb-red"></div></div>
+          <div class="story-img" style="background-image:url('https://images.unsplash.com/photo-1578922746465-3a80a228f223?w=900&q=80')"></div>
+          <div class="story-img-num">03</div>
+        </div>
+        <div class="story-text-block">
+          <span class="story-label">The Vision</span>
+          <h2>Redefining how <em>Zambia</em> is experienced</h2>
+          <p class="story-p">Oshi Zambia Now  exists to redefine how Zambia is experienced. Not as an expensive mystery. Not as a hidden secret. But as an immersive and authentic safari destination shaped by local knowledge and professional service.</p>
+          <p class="story-p">The goal is to bridge two worlds: the depth of African heritage and the expectations of modern international explorers. Every journey is designed to feel intentional, personal, and deeply connected to place.</p>
+          <div class="vision-grid">
+            <div class="vision-card"><h4>Local Expertise</h4><p>Founded by a Zambian with deep roots in hospitality and genuine passion for this land.</p></div>
+            <div class="vision-card"><h4>Tailor Made</h4><p>No two journeys are alike. Every safari designed entirely around you.</p></div>
+            <div class="vision-card"><h4>Trusted Partners</h4><p>Handpicked lodges, guides and operators across Zambia's finest wilderness areas.</p></div>
+            <div class="vision-card"><h4>Personal Service</h4><p>From first enquiry to final farewell, with dedicated care at every step.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Experience -->
+  <section class="story-section story-alt">
+    <div class="container">
+      <div class="experience-center">
+        <span class="story-label" style="display:block;text-align:center;margin-bottom:16px">The Experience</span>
+        <h2>This is the Interior of Africa.<br><em>Experienced now.</em></h2>
+        <p>Oshi Zambia Now  combines local expertise, carefully curated itineraries, tailor made safari design, and personalised guest service. From walking safaris and canoe expeditions in the Lower Zambezi to big game encounters in South Luangwa and the dramatic landscapes surrounding Victoria Falls.</p>
+        <p>Each itinerary is crafted with precision and purpose. This is not mass tourism. This is Africa the way it should be experienced — raw, real and deeply personal.</p>
+        <a href="contact.html" class="btn-primary" style="margin-top:12px">Plan Your Safari</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">Oshi <span>Zambia</span> Now </a>
+        <p>The Interior of Africa · Experienced Now</p>
+        
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="story.html">Our Story</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Destinations</h4><ul>
+        <li><a href="destinations.html#victoria-falls">Victoria Falls</a></li>
+        <li><a href="destinations.html#south-luangwa">South Luangwa</a></li>
+        <li><a href="destinations.html#lower-zambezi">Lower Zambezi</a></li>
+        <li><a href="destinations.html#custom">Custom Safari</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Get In Touch</h4>
+        <div class="footer-contact">
+          <p><a href="mailto:visit@oshizambianow.africa">visit@oshizambianow.africa</a></p>
+          <p style="margin-top:8px"><a href="https://wa.me/260000000000">WhatsApp</a></p>
+          <p style="margin-top:8px;color:rgba(255,255,255,0.5)">Lusaka, Zambia</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Oshi Zambia Now . All rights reserved.</span>
+      <div class="footer-socials">
+  <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4.5"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+  </a>
+  <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  </a>
+  <a href="https://wa.me/260000000000" target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.926l6.227-1.632A11.935 11.935 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.893 0-3.659-.523-5.168-1.432l-.371-.22-3.844 1.008 1.027-3.748-.242-.386A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+    </svg>
+  </a>
+</div>
+    </div>
+  </div>
+</footer>
+
+<div id="lang-toast"></div>
+<script src="main.js"></script>
+</body>
+</html>

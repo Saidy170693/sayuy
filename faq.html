@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Oshi Zambia Now Travel</title>
+<link rel="stylesheet" href="style.css">
+<!-- FAQ structured data for SEO -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Do I need a visa to visit Zambia?","acceptedAnswer":{"@type":"Answer","text":"Most nationalities receive a visa on arrival or can apply for an e-Visa online. EU, Dutch, German and French passport holders can obtain a KAZA Uni-Visa or standard visa on arrival at Lusaka or Livingstone airports."}},
+    {"@type":"Question","name":"Is Zambia safe for tourists?","acceptedAnswer":{"@type":"Answer","text":"Zambia is considered one of the safest safari destinations in Africa. The national parks are remote and peaceful. We monitor all travel advisories and will always inform guests of any changes."}},
+    {"@type":"Question","name":"What vaccinations do I need?","acceptedAnswer":{"@type":"Answer","text":"Yellow fever vaccination is required if arriving from a yellow fever endemic country. Malaria prophylactics are strongly recommended for all safari areas. Hepatitis A, Typhoid and routine vaccinations are also advised."}}
+  ]
+}
+</script>
+<style>
+.faq-page { padding:80px 0 120px; }
+.faq-intro-text { max-width:640px; font-size:0.9rem; color:rgba(255,255,255,0.88); line-height:1.8; margin-bottom:70px; }
+.faq-group { margin-bottom:56px; }
+.faq-group-title { font-size:0.65rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--green-light); margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+.faq-item {
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  overflow:hidden;
+}
+.faq-question {
+  width:100%; background:none; border:none; text-align:left;
+  padding:22px 0;
+  display:flex; align-items:center; justify-content:space-between;
+  cursor:pointer; gap:20px;
+}
+.faq-question span {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.08rem; font-weight:300;
+  color:#ffffff; line-height:1.3;
+  transition:color 0.25s;
+}
+.faq-question:hover span { color:var(--green-light); }
+.faq-item.open .faq-question span { color:var(--green-light); }
+
+.faq-icon {
+  width:30px; height:30px; flex-shrink:0;
+  border:1px solid rgba(255,255,255,0.2); border-radius:50%;
+  position:relative; transition:all 0.3s;
+}
+.faq-icon::before, .faq-icon::after {
+  content:''; position:absolute;
+  top:50%; left:50%;
+  background:#ffffff; border-radius:2px;
+  transition:all 0.35s ease;
+}
+.faq-icon::before {
+  width:10px; height:1.5px;
+  transform:translate(-50%,-50%);
+}
+.faq-icon::after {
+  width:1.5px; height:10px;
+  transform:translate(-50%,-50%);
+}
+.faq-item.open .faq-icon {
+  border-color:var(--green);
+  background:rgba(25,138,58,0.15);
+}
+.faq-item.open .faq-icon::before { background:var(--green-light); }
+.faq-item.open .faq-icon::after {
+  background:var(--green-light);
+  transform:translate(-50%,-50%) rotate(90deg);
+  opacity:0;
+}
+
+.faq-answer {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.faq-item.open .faq-answer {
+  max-height:500px;
+}
+.faq-answer-inner {
+  padding:4px 56px 24px 0;
+  font-size:0.88rem;
+  color:rgba(255,255,255,0.88);
+  line-height:1.88;
+}
+@media(max-width:768px){
+  .faq-question span { font-size:0.95rem; }
+  .faq-answer p { padding-right:16px; }
+}
+</style>
+</head>
+<body>
+<div id="lang-banner">
+  <div class="banner-left">
+    <div class="flag-strip"><span class="fs-green"></span><span class="fs-red"></span><span class="fs-black"></span><span class="fs-orange"></span></div>
+    <a href="index.html" class="banner-logo">Oshi <span>Zambia</span> Now</a>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn" onclick="setLang('nl')" id="btn-nl">NL</button>
+    <button class="lang-btn" onclick="setLang('de')" id="btn-de">DE</button>
+    <button class="lang-btn" onclick="setLang('fr')" id="btn-fr">FR</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+</div>
+<nav id="main-nav">
+  <ul class="nav-links">
+    <li><a href="destinations.html" data-key="nav_destinations">Destinations</a></li>
+    <li><a href="story.html" data-key="nav_story">Story</a></li>
+    <li><a href="faq.html" class="active">FAQ</a></li>
+    <li><a href="travel-info.html" data-key="nav_plan">Travel Info</a></li>
+    <li><a href="contact.html" data-key="nav_contact">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta" data-key="nav_cta">Plan Your Safari</a></li>
+  </ul>
+  <button class="nav-hamburger" id="nav-burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile-menu" id="nav-mobile">
+  <a href="index.html">Home</a>
+  <a href="destinations.html" data-key="nav_destinations">Destinations</a>
+  <a href="story.html" data-key="nav_story">Story</a>
+  <a href="faq.html">FAQ</a>
+  <a href="travel-info.html">Travel Info</a>
+  <a href="contact.html" data-key="nav_contact">Contact</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg" style="background-image:url('https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=1800&q=80')"></div>
+  <div class="page-header-overlay"></div>
+  <div class="page-header-accent"></div>
+  <div class="page-header-content">
+    <p class="page-header-eyebrow">Knowledge</p>
+    <h1 data-key="faq_title">Frequently Asked <em>Questions</em></h1>
+    <p data-key="faq_intro">Everything you need to plan your Zambia safari with confidence.</p>
+  </div>
+</header>
+
+<main>
+  <section class="faq-page">
+    <div class="container">
+      <div class="reveal">
+
+        <!-- GROUP 1: Travel & Entry -->
+        <div class="faq-group">
+          <p class="faq-group-title" data-key="faq_g1">Travel &amp; Entry</p>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">Do I need a visa to visit Zambia?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Most nationalities can obtain a visa on arrival or apply online for an e-Visa before travel. EU passport holders (Dutch, German, French) qualify for the KAZA Uni-Visa or a standard 30-day visa, available at Lusaka or Livingstone airports. We advise applying online in advance to save time on arrival.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">Is Zambia safe for international travellers?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Zambia is considered one of the safest safari destinations in Africa. The national parks are remote, peaceful and professionally managed. We monitor all government travel advisories and will always keep clients fully informed of any changes.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">What vaccinations do I need?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Yellow fever vaccination is required if travelling from a yellow fever endemic country. Malaria prophylactics are strongly recommended for all safari areas. Hepatitis A, Typhoid and all routine vaccinations are advised. Please consult a travel health clinic at least 6 weeks before departure.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">What is the best time of year to visit Zambia?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">The dry season (May–October) offers the best game viewing as animals gather around water sources. Victoria Falls is at its most dramatic February to May. Some camps close during the heaviest rains (January–March). We help match your travel dates to your preferred experience and budget.</div></div>
+          </div>
+        </div>
+
+        <!-- GROUP 2: Safari Experience -->
+        <div class="faq-group">
+          <p class="faq-group-title" data-key="faq_g2">Safari Experience</p>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">What is a walking safari?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">A walking safari is an on-foot game drive accompanied by an armed, licensed professional guide. South Luangwa is the birthplace of this experience. Walking safaris provide an intimate, sensory connection to the bush that a vehicle simply cannot offer. They are suitable for reasonably fit adults and are not strenuous.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">Is a canoe safari on the Lower Zambezi safe?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Canoe safaris are conducted in purpose-built, stable canoes with experienced guides. You will encounter elephant, hippo and crocodile along the river — all managed with extreme care and professionalism. No prior paddling experience is required.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">Are the safaris suitable for children?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Many lodges welcome children from 6 or 8 years old, and some offer dedicated family safari programmes. Walking safaris and canoe activities typically have minimum age requirements of 12–16. We will always match your family's profile to the most suitable properties and experiences.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">Will I definitely see the Big Five?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Wildlife sightings can never be guaranteed — that is the nature of wild Africa. However, Zambia's parks consistently offer excellent sightings of leopard, lion, elephant, buffalo and hippo. South Luangwa in particular is world-renowned for leopard and walking with lion.</div></div>
+          </div>
+        </div>
+
+        <!-- GROUP 3: Booking & Planning -->
+        <div class="faq-group">
+          <p class="faq-group-title" data-key="faq_g3">Booking &amp; Planning</p>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">How far in advance should I book?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Peak season (July–October) camps fill up fast, often a year in advance. We recommend booking at least 6–9 months ahead for this period. Shoulder season (May–June, November) allows more flexibility, often 3–6 months. We can sometimes accommodate last-minute enquiries — please contact us directly.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">What is included in a safari package?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">All our packages are fully inclusive of accommodation, all meals, game activities (drives, walks, canoe), park fees, and local beverages. International flights and travel insurance are not included. Internal bush flights and airport transfers are typically included or quoted separately.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">Can you arrange a multi-destination trip?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Absolutely — our most popular itineraries combine two or three parks. A classic combination is Victoria Falls + South Luangwa + Lower Zambezi over 10–14 days. We also arrange extensions to Botswana and Zimbabwe if desired.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">What payment methods do you accept?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">We accept international bank transfers in USD, EUR, GBP and ZAR. Credit card payments can be arranged with a small processing fee. A deposit secures your booking, with the balance due 60–90 days before departure.</div></div>
+          </div>
+        </div>
+
+        <!-- GROUP 4: Practical Info -->
+        <div class="faq-group">
+          <p class="faq-group-title" data-key="faq_g4">Practical Information</p>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">What currency is used in Zambia?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">The Zambian Kwacha (ZMW) is the local currency. USD is widely accepted in tourist areas and safari lodges. We recommend bringing USD cash in small denominations for tips, local craft markets and minor purchases. ATMs are available in Lusaka and Livingstone.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">What should I pack for a safari?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Neutral toned clothing (khaki, olive, beige) is recommended. Avoid blue and black which attract tsetse flies. Light layers are key as mornings can be cool and afternoons warm. A good camera, binoculars, insect repellent, sunscreen and a wide-brimmed hat are essential. Full packing lists are provided upon booking.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">Is there Wi-Fi and phone signal in the parks?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Most lodges have limited satellite Wi-Fi, typically available in the main areas for a few hours each day. Phone signal is very limited or absent in the remote parks. This is considered part of the experience — a true digital detox. Most guests find this to be one of the most refreshing aspects of a Zambia safari.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span class="faq-q-text">Do I need travel insurance?</span><span class="faq-icon"></span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Yes — comprehensive travel insurance is mandatory for all our clients. Your policy must include emergency medical evacuation, which is particularly important for remote park locations. We strongly recommend policies that also include trip cancellation, delays and lost luggage. We can recommend specialist safari insurance providers upon request.</div></div>
+          </div>
+        </div>
+
+        <div style="text-align:center; padding-top:20px;">
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.88);margin-bottom:28px">Still have questions? We'd love to hear from you.</p>
+          <a href="contact.html" class="btn-primary" data-key="nav_cta">Plan Your Safari</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">Oshi <span>Zambia</span> Now Travel</a>
+        <p data-key="footer_tagline">The Interior of Africa · Experienced Now</p>
+        
+      </div>
+      <div class="footer-col"><h4 data-key="footer_col1">Quick Links</h4><ul>
+        <li><a href="index.html" data-key="footer_link_home">Home</a></li>
+        <li><a href="destinations.html" data-key="footer_link_destinations">Destinations</a></li>
+        <li><a href="story.html" data-key="footer_link_story">Our Story</a></li>
+        <li><a href="faq.html" data-key="footer_link_faq">FAQ</a></li>
+        <li><a href="travel-info.html" data-key="footer_link_travel">Travel Info</a></li>
+      </ul></div>
+      <div class="footer-col"><h4 data-key="footer_col2">Destinations</h4><ul>
+        <li><a href="destinations.html#victoria-falls" data-key="footer_dest_vic">Victoria Falls</a></li>
+        <li><a href="destinations.html#south-luangwa" data-key="footer_dest_luangwa">South Luangwa</a></li>
+        <li><a href="destinations.html#lower-zambezi" data-key="footer_dest_zambezi">Lower Zambezi</a></li>
+      </ul></div>
+      <div class="footer-col"><h4 data-key="footer_col3">Get In Touch</h4>
+        <div class="footer-contact"><p><a href="mailto:hello@oshizambianow.com">hello@oshizambianow.com</a></p><p style="margin-top:8px"><a href="https://wa.me/260000000000">WhatsApp</a></p></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-key="footer_copy">© 2026 Oshi Zambia Now.</span>
+      <div class="footer-socials">
+  <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4.5"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+  </a>
+  <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  </a>
+  <a href="https://wa.me/260000000000" target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.926l6.227-1.632A11.935 11.935 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.893 0-3.659-.523-5.168-1.432l-.371-.22-3.844 1.008 1.027-3.748-.242-.386A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+    </svg>
+  </a>
+</div>
+    </div>
+  </div>
+</footer>
+<div id="lang-toast"></div>
+<script src="main.js"></script>
+<script>
+// Inline FAQ to guarantee it works regardless of load order
+document.addEventListener('DOMContentLoaded', function() {
+  var items = document.querySelectorAll('.faq-question');
+  items.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var item = this.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(i) {
+        i.classList.remove('open');
+      });
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+});
+</script>
+</body>
+</html>

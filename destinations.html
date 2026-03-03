@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destinations — Oshi Zambia Now Travel</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.dest-page-section { padding:100px 0; border-bottom:1px solid var(--border-subtle); }
+.dest-page-section:last-of-type { border-bottom:none; }
+.dest-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+.dest-layout.reverse { direction:rtl; }
+.dest-layout.reverse > * { direction:ltr; }
+.dest-hero-img { width:100%; height:480px; object-fit:cover; background-size:cover; background-position:center; position:relative; overflow:hidden; }
+.dest-hero-img::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom right,rgba(10,11,10,0.1),rgba(10,11,10,0.3)); }
+.dest-colour-bar { height:4px; display:flex; }
+.dest-colour-bar .c1,.dest-colour-bar .c2 { flex:1; }
+.bar-green { background:var(--green); }
+.bar-red   { background:var(--red); }
+.bar-orange{ background:var(--orange); }
+.dest-text-content { padding:0 0 0 20px; }
+.dest-layout.reverse .dest-text-content { padding:0 20px 0 0; }
+.dest-num { font-family:'Cormorant Garamond',serif; font-size:5rem; font-weight:300; line-height:1; color:rgba(255,255,255,0.06); margin-bottom:-20px; }
+.dest-text-content h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3.5vw,3rem); font-weight:300; margin-bottom:24px; }
+.dest-text-content h2 em { font-style:italic; color:var(--orange-light); }
+.dest-body { font-size:0.86rem; color:rgba(255,255,255,0.88); line-height:1.85; margin-bottom:20px; }
+.dest-tabs { display:flex; gap:0; margin-bottom:28px; border-bottom:1px solid var(--border-subtle); flex-wrap:wrap; }
+.dest-tab { background:none; border:none; color:rgba(255,255,255,0.85); font-family:'Outfit',sans-serif; font-size:0.66rem; letter-spacing:0.2em; text-transform:uppercase; padding:10px 16px; cursor:pointer; transition:all 0.25s; border-bottom:2px solid transparent; margin-bottom:-1px; }
+.dest-tab.active, .dest-tab:hover { color:var(--green-light); border-bottom-color:var(--green); }
+.dest-tab-panel { display:none; font-size:0.84rem; color:rgba(255,255,255,0.88); line-height:1.85; margin-bottom:28px; }
+.dest-tab-panel.active { display:block; }
+.highlight-badge { display:inline-block; background:rgba(25,138,58,0.12); border:1px solid rgba(25,138,58,0.25); color:var(--green-light); font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; padding:5px 12px; border-radius:2px; margin-bottom:24px; }
+
+/* Custom Safari */
+#custom { padding:100px 0; background:var(--charcoal); border-top:1px solid var(--border); }
+.custom-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.custom-text h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3.5vw,3rem); font-weight:300; margin-bottom:24px; }
+.custom-text p { font-size:0.86rem; color:rgba(255,255,255,0.88); line-height:1.85; margin-bottom:32px; }
+.custom-parks { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.park-chip { background:rgba(255,255,255,0.04); border:1px solid var(--border-subtle); padding:16px 20px; font-size:0.78rem; }
+.park-chip .chip-icon { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:8px; }
+.chip-green { background:var(--green); }
+.chip-red   { background:var(--red); }
+.chip-orange{ background:var(--orange); }
+.chip-grey  { background:rgba(255,255,255,0.3); }
+.park-chip .chip-name { color:var(--text); font-size:0.76rem; }
+
+@media(max-width:900px){
+  .dest-layout, .dest-layout.reverse { grid-template-columns:1fr; direction:ltr; gap:32px; }
+  .dest-layout.reverse .dest-text-content { padding:0; }
+  .dest-text-content { padding:0; }
+  .dest-hero-img { height:280px; }
+  .custom-inner { grid-template-columns:1fr; gap:40px; }
+  .dest-page-section { padding:60px 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="lang-banner">
+  <div class="banner-left">
+    <div class="flag-strip"><span class="fs-green"></span><span class="fs-red"></span><span class="fs-black"></span><span class="fs-orange"></span></div>
+    <a href="index.html" class="banner-logo">Oshi <span>Zambia</span> Now</a>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn" onclick="setLang('nl')" id="btn-nl">NL</button>
+    <button class="lang-btn" onclick="setLang('de')" id="btn-de">DE</button>
+    <button class="lang-btn" onclick="setLang('fr')" id="btn-fr">FR</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+</div>
+
+<nav id="main-nav">
+  <ul class="nav-links">
+    <li><a href="destinations.html" class="active" data-key="nav_destinations">Destinations</a></li>
+    <li><a href="story.html" data-key="nav_story">Story</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="travel-info.html" data-key="nav_plan">Travel Info</a></li>
+    <li><a href="contact.html" data-key="nav_contact">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta" data-key="nav_cta">Plan Your Safari</a></li>
+  </ul>
+  <button class="nav-hamburger" id="nav-burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile-menu" id="nav-mobile">
+  <a href="index.html">Home</a>
+  <a href="destinations.html" data-key="nav_destinations">Destinations</a>
+  <a href="story.html" data-key="nav_story">Story</a>
+  <a href="faq.html">FAQ</a>
+  <a href="travel-info.html" data-key="nav_plan">Travel Info</a>
+  <a href="contact.html" data-key="nav_contact">Contact</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg" style="background-image:url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1800&q=80')"></div>
+  <div class="page-header-overlay"></div>
+  <div class="page-header-accent"></div>
+  <div class="page-header-content">
+    <p class="page-header-eyebrow" data-key="dpage_eyebrow">Explore Zambia</p>
+    <h1 data-key="dpage_title">Our <em>Destinations</em></h1>
+    <p data-key="dpage_intro">Three extraordinary wilderness areas. One unforgettable country.</p>
+  </div>
+</header>
+
+<main>
+  <!-- Victoria Falls -->
+  <section class="dest-page-section" id="victoria-falls">
+    <div class="container">
+      <div class="dest-layout reveal">
+        <div>
+          <div class="dest-colour-bar"><div class="c1 bar-green"></div><div class="c2 bar-red"></div></div>
+          <div class="dest-hero-img" style="background-image:url('https://images.unsplash.com/photo-1578922746465-3a80a228f223?w=900&q=80')"></div>
+        </div>
+        <div class="dest-text-content">
+          <div class="dest-num">01</div>
+          <span class="highlight-badge" data-key="dest1_tag">Wonder of the World</span>
+          <h2 data-key="dest1_name">Victoria <em>Falls</em></h2>
+          <div class="dest-tabs">
+            <button class="dest-tab active" onclick="showTab('vf','overview')" data-key="d_overview">Overview</button>
+            <button class="dest-tab" onclick="showTab('vf','wildlife')" data-key="d_wildlife">Wildlife</button>
+            <button class="dest-tab" onclick="showTab('vf','itinerary')" data-key="d_itinerary">Itinerary</button>
+            <button class="dest-tab" onclick="showTab('vf','accom')" data-key="d_accommodation">Stay</button>
+            <button class="dest-tab" onclick="showTab('vf','time')" data-key="d_besttime">Best Time</button>
+          </div>
+          <div class="dest-tab-panel active" id="vf-overview" data-key="d1_overview">The mightiest waterfall on earth. Victoria Falls straddles the border of Zambia and Zimbabwe, producing a roar and spray visible for miles.</div>
+          <div class="dest-tab-panel" id="vf-wildlife" data-key="d1_wildlife">Buffalo, elephant, hippo and crocodile in the Zambezi National Park nearby. Spectacular birdlife year round.</div>
+          <div class="dest-tab-panel" id="vf-itinerary" data-key="d1_itinerary">Day 1: Arrive, sundowner at the falls viewpoint. Day 2: Guided spray walk and Devil's Pool. Day 3: White-water rafting. Day 4: Departure.</div>
+          <div class="dest-tab-panel" id="vf-accom" data-key="d1_accommodation">A range of lodges from intimate boutique properties to larger luxury camps — within walking distance of the falls.</div>
+          <div class="dest-tab-panel" id="vf-time" data-key="d1_besttime">Year-round destination. Maximum spray: February to May. Clearest views: August to January.</div>
+          <a href="contact.html" class="btn-primary" data-key="d_enquire">Enquire About This Destination</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- South Luangwa -->
+  <section class="dest-page-section" id="south-luangwa" style="background:var(--charcoal)">
+    <div class="container">
+      <div class="dest-layout reverse reveal">
+        <div class="dest-text-content">
+          <div class="dest-num">02</div>
+          <span class="highlight-badge" style="background:rgba(193,39,45,0.1);border-color:rgba(193,39,45,0.25);color:#e06060" data-key="dest2_tag">Wildlife Paradise</span>
+          <h2 data-key="dest2_name">South <em>Luangwa</em></h2>
+          <div class="dest-tabs">
+            <button class="dest-tab active" onclick="showTab('sl','overview')" data-key="d_overview">Overview</button>
+            <button class="dest-tab" onclick="showTab('sl','wildlife')" data-key="d_wildlife">Wildlife</button>
+            <button class="dest-tab" onclick="showTab('sl','itinerary')" data-key="d_itinerary">Itinerary</button>
+            <button class="dest-tab" onclick="showTab('sl','accom')" data-key="d_accommodation">Stay</button>
+            <button class="dest-tab" onclick="showTab('sl','time')" data-key="d_besttime">Best Time</button>
+          </div>
+          <div class="dest-tab-panel active" id="sl-overview" data-key="d2_overview">South Luangwa is considered one of Africa's greatest wildlife sanctuaries and the birthplace of the walking safari.</div>
+          <div class="dest-tab-panel" id="sl-wildlife" data-key="d2_wildlife">Leopard, lion, wild dog, elephant, hippo, giraffe, buffalo, zebra and over 400 bird species.</div>
+          <div class="dest-tab-panel" id="sl-itinerary" data-key="d2_itinerary">Day 1: Fly-in, afternoon game drive. Day 2: Morning walk, sunset drive. Day 3: Full day walking safari. Day 4: Night drive. Day 5: Departure.</div>
+          <div class="dest-tab-panel" id="sl-accom" data-key="d2_accommodation">Intimate bush camps of 6–12 guests. Simple luxury — close to nature, far from crowds.</div>
+          <div class="dest-tab-panel" id="sl-time" data-key="d2_besttime">June to October: dry season. November to April: lush green season, spectacular birdlife.</div>
+          <a href="contact.html" class="btn-outline red" data-key="d_enquire">Enquire About This Destination</a>
+        </div>
+        <div>
+          <div class="dest-colour-bar"><div class="c1 bar-red"></div><div class="c2 bar-orange"></div></div>
+          <div class="dest-hero-img" style="background-image:url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=900&q=80')"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lower Zambezi -->
+  <section class="dest-page-section" id="lower-zambezi">
+    <div class="container">
+      <div class="dest-layout reveal">
+        <div>
+          <div class="dest-colour-bar"><div class="c1 bar-orange"></div><div class="c2 bar-green"></div></div>
+          <div class="dest-hero-img" style="background-image:url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=900&q=80')"></div>
+        </div>
+        <div class="dest-text-content">
+          <div class="dest-num">03</div>
+          <span class="highlight-badge" style="background:rgba(232,119,34,0.1);border-color:rgba(232,119,34,0.25);color:var(--orange-light)" data-key="dest3_tag">River Wilderness</span>
+          <h2 data-key="dest3_name">Lower <em>Zambezi</em></h2>
+          <div class="dest-tabs">
+            <button class="dest-tab active" onclick="showTab('lz','overview')" data-key="d_overview">Overview</button>
+            <button class="dest-tab" onclick="showTab('lz','wildlife')" data-key="d_wildlife">Wildlife</button>
+            <button class="dest-tab" onclick="showTab('lz','itinerary')" data-key="d_itinerary">Itinerary</button>
+            <button class="dest-tab" onclick="showTab('lz','accom')" data-key="d_accommodation">Stay</button>
+            <button class="dest-tab" onclick="showTab('lz','time')" data-key="d_besttime">Best Time</button>
+          </div>
+          <div class="dest-tab-panel active" id="lz-overview" data-key="d3_overview">The Lower Zambezi National Park sits along the mighty Zambezi River, beneath dramatic escarpments. Remote safari at its finest.</div>
+          <div class="dest-tab-panel" id="lz-wildlife" data-key="d3_wildlife">Elephant, buffalo, hippo, lion, leopard and wild dog. The river is exceptional for tiger fish and crocodile.</div>
+          <div class="dest-tab-panel" id="lz-itinerary" data-key="d3_itinerary">Day 1: Boat transfer, afternoon canoe. Day 2: Dawn canoe, afternoon drive. Day 3: Full day canoeing. Day 4: Tiger fishing, sunset cruise. Day 5: Departure.</div>
+          <div class="dest-tab-panel" id="lz-accom" data-key="d3_accommodation">Remote, eco-conscious camps with 6–8 tents. Elevated platforms overlooking the river.</div>
+          <div class="dest-tab-panel" id="lz-time" data-key="d3_besttime">May to November. Camps close during peak rains (January to March).</div>
+          <a href="contact.html" class="btn-primary orange" data-key="d_enquire">Enquire About This Destination</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom -->
+  <section id="custom">
+    <div class="container">
+      <div class="custom-inner reveal">
+        <div class="custom-text">
+          <span class="section-label">Multi-Park</span>
+          <h2 data-key="custom_title">Custom <em>Multi-Park</em> Safari</h2>
+          <p data-key="custom_text">Can't choose just one? Our most popular option combines two or three parks into one seamless journey. We handle every detail — flights, transfers, accommodation, and guiding.</p>
+          <a href="contact.html" class="btn-primary" data-key="nav_cta">Plan Your Safari</a>
+        </div>
+        <div class="custom-parks">
+          <div class="park-chip"><span class="chip-icon chip-green"></span><span class="chip-name" data-key="footer_dest_vic">Victoria Falls</span></div>
+          <div class="park-chip"><span class="chip-icon chip-red"></span><span class="chip-name" data-key="footer_dest_luangwa">South Luangwa</span></div>
+          <div class="park-chip"><span class="chip-icon chip-orange"></span><span class="chip-name" data-key="footer_dest_zambezi">Lower Zambezi</span></div>
+          <div class="park-chip"><span class="chip-icon chip-grey"></span><span class="chip-name" data-key="footer_dest_custom">Custom Safari</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">Oshi <span>Zambia</span> Now</a>
+        <p data-key="footer_tagline">The Interior of Africa · Experienced Now</p>
+        
+      </div>
+      <div class="footer-col"><h4 data-key="footer_col1">Quick Links</h4><ul>
+        <li><a href="index.html" data-key="footer_link_home">Home</a></li>
+        <li><a href="destinations.html" data-key="footer_link_destinations">Destinations</a></li>
+        <li><a href="story.html" data-key="footer_link_story">Our Story</a></li>
+        <li><a href="faq.html" data-key="footer_link_faq">FAQ</a></li>
+        <li><a href="travel-info.html" data-key="footer_link_travel">Travel Info</a></li>
+      </ul></div>
+      <div class="footer-col"><h4 data-key="footer_col2">Destinations</h4><ul>
+        <li><a href="#victoria-falls" data-key="footer_dest_vic">Victoria Falls</a></li>
+        <li><a href="#south-luangwa" data-key="footer_dest_luangwa">South Luangwa</a></li>
+        <li><a href="#lower-zambezi" data-key="footer_dest_zambezi">Lower Zambezi</a></li>
+        <li><a href="#custom" data-key="footer_dest_custom">Custom Safari</a></li>
+      </ul></div>
+      <div class="footer-col"><h4 data-key="footer_col3">Get In Touch</h4>
+        <div class="footer-contact">
+          <p><a href="mailto:hello@oshizambianow.com">hello@oshizambianow.com</a></p>
+          <p style="margin-top:8px"><a href="https://wa.me/260000000000">WhatsApp</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-key="footer_copy">© 2026 Oshi Zambia Now Travel.</span>
+      <div class="footer-socials">
+  <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4.5"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+  </a>
+  <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  </a>
+  <a href="https://wa.me/260000000000" target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.926l6.227-1.632A11.935 11.935 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.893 0-3.659-.523-5.168-1.432l-.371-.22-3.844 1.008 1.027-3.748-.242-.386A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+    </svg>
+  </a>
+</div>
+    </div>
+  </div>
+</footer>
+
+<div id="lang-toast"></div>
+<script src="main.js"></script>
+<script>
+function showTab(dest, tab) {
+  document.querySelectorAll(`[id^="${dest}-"]`).forEach(p => p.classList.remove('active'));
+  document.getElementById(`${dest}-${tab}`).classList.add('active');
+  event.target.closest('.dest-tabs').querySelectorAll('.dest-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

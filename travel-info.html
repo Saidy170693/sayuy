@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Information — Oshi Zambia Now Travel</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.ti-grid { display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-bottom:80px; }
+.ti-card { background:var(--charcoal); padding:44px 40px; position:relative; overflow:hidden; }
+.ti-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; }
+.ti-card.c-green::before  { background:var(--green); }
+.ti-card.c-red::before    { background:var(--red); }
+.ti-card.c-orange::before { background:var(--orange); }
+.ti-card.c-dark::before   { background:rgba(255,255,255,0.1); }
+.ti-card-icon { font-family:'Cormorant Garamond',serif; font-size:2.8rem; font-weight:300; line-height:1; margin-bottom:16px; }
+.c-green  .ti-card-icon { color:rgba(44,181,84,0.4); }
+.c-red    .ti-card-icon { color:rgba(193,39,45,0.4); }
+.c-orange .ti-card-icon { color:rgba(232,119,34,0.4); }
+.ti-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; margin-bottom:20px; color:var(--text); }
+.ti-card p { font-size:0.83rem; color:rgba(255,255,255,0.88); line-height:1.85; margin-bottom:14px; }
+.ti-card ul { list-style:none; }
+.ti-card ul li { font-size:0.82rem; color:rgba(255,255,255,0.88); padding:8px 0; border-bottom:1px solid var(--border-subtle); display:flex; align-items:flex-start; gap:12px; line-height:1.5; }
+.ti-card ul li::before { content:''; color:var(--green-light); flex-shrink:0; font-size:0.75rem; margin-top:1px; }
+.c-red  ul li::before { color:#e06060; }
+.c-orange ul li::before { color:var(--orange-light); }
+.ti-card ul li:last-child { border-bottom:none; }
+.seasons-table { width:100%; border-collapse:collapse; margin-top:20px; }
+.seasons-table th { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--green-light); padding:10px 16px; text-align:left; border-bottom:1px solid var(--border); }
+.seasons-table td { font-size:0.8rem; color:rgba(255,255,255,0.88); padding:12px 16px; border-bottom:1px solid var(--border-subtle); }
+.seasons-table tr:last-child td { border-bottom:none; }
+.badge { display:inline-block; font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; padding:3px 10px; border-radius:2px; }
+.badge-green  { background:rgba(25,138,58,0.15); color:var(--green-light); border:1px solid rgba(25,138,58,0.25); }
+.badge-orange { background:rgba(232,119,34,0.1); color:var(--orange-light); border:1px solid rgba(232,119,34,0.2); }
+.badge-muted  { background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.85); border:1px solid var(--border-subtle); }
+.ti-wide { grid-column:span 2; }
+@media(max-width:900px){
+  .ti-grid { grid-template-columns:1fr; }
+  .ti-wide { grid-column:span 1; }
+  .ti-card { padding:28px 24px; }
+  .seasons-table th,.seasons-table td { padding:8px 10px; font-size:0.75rem; }
+}
+</style>
+</head>
+<body>
+<div id="lang-banner">
+  <div class="banner-left">
+    <div class="flag-strip"><span class="fs-green"></span><span class="fs-red"></span><span class="fs-black"></span><span class="fs-orange"></span></div>
+    <a href="index.html" class="banner-logo">Oshi <span>Zambia</span> Now</a>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn" onclick="setLang('nl')" id="btn-nl">NL</button>
+    <button class="lang-btn" onclick="setLang('de')" id="btn-de">DE</button>
+    <button class="lang-btn" onclick="setLang('fr')" id="btn-fr">FR</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+</div>
+<nav id="main-nav">
+  <ul class="nav-links">
+    <li><a href="destinations.html" data-key="nav_destinations">Destinations</a></li>
+    <li><a href="story.html" data-key="nav_story">Story</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="travel-info.html" class="active" data-key="nav_plan">Travel Info</a></li>
+    <li><a href="contact.html" data-key="nav_contact">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta" data-key="nav_cta">Plan Your Safari</a></li>
+  </ul>
+  <button class="nav-hamburger" id="nav-burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile-menu" id="nav-mobile">
+  <a href="index.html">Home</a>
+  <a href="destinations.html" data-key="nav_destinations">Destinations</a>
+  <a href="story.html" data-key="nav_story">Story</a>
+  <a href="faq.html">FAQ</a>
+  <a href="travel-info.html">Travel Info</a>
+  <a href="contact.html" data-key="nav_contact">Contact</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg" style="background-image:url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1800&q=80')"></div>
+  <div class="page-header-overlay"></div>
+  <div class="page-header-accent"></div>
+  <div class="page-header-content">
+    <p class="page-header-eyebrow">Before You Go</p>
+    <h1 data-key="ti_title">Travel <em>Information</em></h1>
+    <p data-key="ti_intro">Everything you need to know before you go.</p>
+  </div>
+</header>
+
+<main style="padding:80px 0 120px">
+  <div class="container reveal">
+    <div class="ti-grid">
+
+      <!-- Visa -->
+      <div class="ti-card c-green">
+        <div class="ti-card-icon">🛂</div>
+        <h3>Visas &amp; Entry</h3>
+        <p>Most international visitors can obtain a visa on arrival or online.</p>
+        <ul>
+          <li>Dutch, German &amp; French nationals: Visa on arrival at Lusaka or Livingstone — USD 50 for 30 days</li>
+          <li>KAZA Uni-Visa (USD 50) covers Zambia &amp; Zimbabwe — ideal for Victoria Falls visitors</li>
+          <li>E-Visa available online at <em>eservices.immigration.gov.zm</em></li>
+          <li>Valid passport required (6+ months validity beyond travel dates)</li>
+          <li>Return or onward ticket required for entry</li>
+          <li>Yellow fever certificate required if travelling from endemic country</li>
+        </ul>
+      </div>
+
+      <!-- Health -->
+      <div class="ti-card c-red">
+        <div class="ti-card-icon">💊</div>
+        <h3>Health &amp; Medical</h3>
+        <p>Prepare well in advance — consult your GP or travel clinic at least 6 weeks before departure.</p>
+        <ul>
+          <li>Malaria prophylaxis strongly recommended for all safari areas</li>
+          <li>Hepatitis A &amp; B vaccination advised</li>
+          <li>Typhoid vaccination recommended</li>
+          <li>Rabies vaccine advisable for extended stays</li>
+          <li>Pack a personal first-aid kit and any prescription medications in carry-on luggage</li>
+          <li>Comprehensive travel insurance with medical evacuation cover is mandatory</li>
+        </ul>
+      </div>
+
+      <!-- Best Time -->
+      <div class="ti-card c-orange ti-wide">
+        <div class="ti-card-icon">📅</div>
+        <h3>Best Time to Visit</h3>
+        <p>Zambia offers distinctive experiences throughout the year. There is no single "best" time — it depends on what you want to see and experience.</p>
+        <table class="seasons-table">
+          <thead><tr><th>Season</th><th>Months</th><th>Victoria Falls</th><th>South Luangwa</th><th>Lower Zambezi</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-green">Peak Dry Season</span></td><td>July – Oct</td><td>Lower water, clear views</td><td>Exceptional game viewing</td><td>Best wildlife at river</td></tr>
+            <tr><td><span class="badge badge-orange">Shoulder Season</span></td><td>May – June</td><td>High water, spectacular</td><td>Good game, lush scenery</td><td>Opening of season</td></tr>
+            <tr><td><span class="badge badge-orange">Green Season</span></td><td>Nov – Jan</td><td>Building to full flow</td><td>Lush, birding excellent</td><td>Some camps open</td></tr>
+            <tr><td><span class="badge badge-muted">Wet Season</span></td><td>Feb – April</td><td>Maximum spray &amp; power</td><td>Some camps closed</td><td>Most camps closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Packing -->
+      <div class="ti-card c-green">
+        <div class="ti-card-icon">🎒</div>
+        <h3>What to Pack</h3>
+        <p>Less is more on safari. Bush flights have strict luggage limits (typically 20kg soft bag).</p>
+        <ul>
+          <li>Neutral clothing: khaki, olive, beige, grey — avoid blue and black</li>
+          <li>Long sleeves and trousers for evenings (mosquito protection)</li>
+          <li>Warm fleece or jacket for early morning drives</li>
+          <li>Wide-brimmed hat and UV-protection sunglasses</li>
+          <li>Quality binoculars (8x42 recommended)</li>
+          <li>Camera with telephoto lens</li>
+          <li>High-SPF sunscreen and insect repellent (DEET-based)</li>
+          <li>Soft duffel bag (not hard-shell suitcase) for bush flights</li>
+        </ul>
+      </div>
+
+      <!-- Currency -->
+      <div class="ti-card c-dark">
+        <div class="ti-card-icon">💱</div>
+        <h3>Currency &amp; Payments</h3>
+        <p>Zambia's currency is the Zambian Kwacha (ZMW). USD is widely accepted in tourist areas.</p>
+        <ul>
+          <li>USD cash recommended — bring small denominations for tips and markets</li>
+          <li>ATMs available in Lusaka and Livingstone (Visa/Mastercard)</li>
+          <li>Lodge accounts are typically settled in USD or ZMW</li>
+          <li>Credit cards accepted at most lodges (sometimes with fee)</li>
+          <li>Tipping is customary: USD 10–20 per guide per day is appreciated</li>
+          <li>Exchange currency at official bureaux — avoid street exchanges</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;">
+      <p style="font-size:0.85rem;color:rgba(255,255,255,0.88);margin-bottom:28px">Ready to start planning? We'll take care of everything.</p>
+      <a href="contact.html" class="btn-primary" data-key="nav_cta">Plan Your Safari</a>
+    </div>
+  </div>
+</main>
+
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">Oshi <span>Zambia</span> Now Travel</a>
+        <p data-key="footer_tagline">The Interior of Africa · Experienced Now</p>
+        
+      </div>
+      <div class="footer-col"><h4 data-key="footer_col1">Quick Links</h4><ul>
+        <li><a href="index.html" data-key="footer_link_home">Home</a></li>
+        <li><a href="destinations.html" data-key="footer_link_destinations">Destinations</a></li>
+        <li><a href="story.html" data-key="footer_link_story">Our Story</a></li>
+        <li><a href="faq.html" data-key="footer_link_faq">FAQ</a></li>
+        <li><a href="travel-info.html" data-key="footer_link_travel">Travel Info</a></li>
+      </ul></div>
+      <div class="footer-col"><h4 data-key="footer_col2">Destinations</h4><ul>
+        <li><a href="destinations.html#victoria-falls" data-key="footer_dest_vic">Victoria Falls</a></li>
+        <li><a href="destinations.html#south-luangwa" data-key="footer_dest_luangwa">South Luangwa</a></li>
+        <li><a href="destinations.html#lower-zambezi" data-key="footer_dest_zambezi">Lower Zambezi</a></li>
+      </ul></div>
+      <div class="footer-col"><h4 data-key="footer_col3">Get In Touch</h4>
+        <div class="footer-contact"><p><a href="mailto:hello@oshizambianow.com">hello@oshizambianow.com</a></p><p style="margin-top:8px"><a href="https://wa.me/260000000000">WhatsApp</a></p></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-key="footer_copy">© 2026 Oshi Zambia Now .</span>
+      <div class="footer-socials">
+  <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4.5"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+  </a>
+  <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  </a>
+  <a href="https://wa.me/260000000000" target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.926l6.227-1.632A11.935 11.935 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.893 0-3.659-.523-5.168-1.432l-.371-.22-3.844 1.008 1.027-3.748-.242-.386A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+    </svg>
+  </a>
+</div>
+    </div>
+  </div>
+</footer>
+<div id="lang-toast"></div>
+<script src="main.js"></script>
+</body>
+</html>

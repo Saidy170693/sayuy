@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Oshi Zambia Now Travel</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-wrap { padding:80px 0 120px; }
+.contact-grid { display:grid; grid-template-columns:1fr 1.3fr; gap:80px; align-items:start; }
+.contact-info h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:300; margin-bottom:20px; line-height:1.2; }
+.contact-info h2 em { font-style:italic; color:var(--orange-light); }
+.contact-info p { font-size:0.86rem; color:rgba(255,255,255,0.88); line-height:1.85; margin-bottom:36px; }
+.contact-methods { display:flex; flex-direction:column; gap:16px; }
+.contact-method { display:flex; align-items:center; gap:18px; padding:18px 22px; border:1px solid var(--border-subtle); text-decoration:none; transition:all 0.3s; }
+.contact-method:hover { border-color:var(--green); background:rgba(25,138,58,0.05); }
+.cm-icon { width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; flex-shrink:0; font-size:0.9rem; }
+.cm-green  { background:rgba(25,138,58,0.15); }
+.cm-orange { background:rgba(232,119,34,0.15); }
+.cm-red    { background:rgba(193,39,45,0.15); }
+.cm-text .cm-label { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.85); }
+.cm-text .cm-value { font-size:0.88rem; color:var(--text); margin-top:3px; }
+.contact-method:hover .cm-value { color:var(--green-light); }
+
+/* Form */
+.contact-form { background:var(--charcoal); padding:44px 40px; border-top:3px solid var(--green); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.form-group { margin-bottom:22px; }
+.form-group label { display:block; font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--green-light); margin-bottom:8px; }
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; background:rgba(255,255,255,0.04);
+  border:1px solid var(--border-subtle); color:var(--text);
+  font-family:'Outfit',sans-serif; font-size:0.84rem;
+  padding:12px 16px; outline:none;
+  transition:border-color 0.25s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color:var(--green);
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color:rgba(240,237,230,0.25); }
+.form-group select { appearance:none; cursor:pointer; }
+.form-group select option { background:var(--charcoal); }
+.form-group textarea { resize:vertical; min-height:120px; }
+.form-checkboxes { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:24px; }
+.check-item { display:flex; align-items:center; gap:10px; cursor:pointer; }
+.check-item input[type="checkbox"] { width:16px; height:16px; accent-color:var(--green); cursor:pointer; }
+.check-item span { font-size:0.8rem; color:rgba(255,255,255,0.88); }
+.form-submit-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.form-note { font-size:0.72rem; color:rgba(255,255,255,0.75); }
+.form-success { display:none; text-align:center; padding:40px 20px; }
+.form-success h3 { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; color:var(--green-light); margin-bottom:12px; }
+.form-success p { font-size:0.85rem; color:rgba(255,255,255,0.88); }
+
+@media(max-width:900px){
+  .contact-grid { grid-template-columns:1fr; gap:48px; }
+  .form-row { grid-template-columns:1fr; }
+  .form-checkboxes { grid-template-columns:1fr; }
+  .contact-form { padding:28px 22px; }
+  .form-submit-row { flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+<body>
+<div id="lang-banner">
+  <div class="banner-left">
+    <div class="flag-strip"><span class="fs-green"></span><span class="fs-red"></span><span class="fs-black"></span><span class="fs-orange"></span></div>
+    <a href="index.html" class="banner-logo">Oshi <span>Zambia</span> Now</a>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn" onclick="setLang('nl')" id="btn-nl">NL</button>
+    <button class="lang-btn" onclick="setLang('de')" id="btn-de">DE</button>
+    <button class="lang-btn" onclick="setLang('fr')" id="btn-fr">FR</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+</div>
+<nav id="main-nav">
+  <ul class="nav-links">
+    <li><a href="destinations.html" data-key="nav_destinations">Destinations</a></li>
+    <li><a href="story.html" data-key="nav_story">Story</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="travel-info.html" data-key="nav_plan">Travel Info</a></li>
+    <li><a href="contact.html" class="active" data-key="nav_contact">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta" data-key="nav_cta">Plan Your Safari</a></li>
+  </ul>
+  <button class="nav-hamburger" id="nav-burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile-menu" id="nav-mobile">
+  <a href="index.html">Home</a>
+  <a href="destinations.html" data-key="nav_destinations">Destinations</a>
+  <a href="story.html" data-key="nav_story">Story</a>
+  <a href="faq.html">FAQ</a>
+  <a href="travel-info.html">Travel Info</a>
+  <a href="contact.html" data-key="nav_contact">Contact</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg" style="background-image:url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1800&q=80')"></div>
+  <div class="page-header-overlay"></div>
+  <div class="page-header-accent"></div>
+  <div class="page-header-content">
+    <p class="page-header-eyebrow">Start Planning</p>
+    <h1 data-key="contact_title">Let's Plan Your <em>Safari</em></h1>
+    <p data-key="contact_intro">Tell us about your dream journey. We'll do the rest.</p>
+  </div>
+</header>
+
+<main>
+  <section class="contact-wrap">
+    <div class="container">
+      <div class="contact-grid reveal">
+
+        <!-- Left: info -->
+        <div class="contact-info">
+          <span class="section-label">Direct Contact</span>
+          <h2 data-key="contact_title">Let's plan your<br><em>perfect safari</em></h2>
+          <p data-key="contact_intro">Tell us about your dream journey. We'll do the rest.</p>
+
+          <div class="contact-methods">
+            <a href="https://wa.me/260000000000" target="_blank" class="contact-method">
+              <div class="cm-icon cm-green">💬</div>
+              <div class="cm-text">
+                <div class="cm-label">WhatsApp</div>
+                <div class="cm-value">+260 000 000 000</div>
+              </div>
+            </a>
+            <a href="mailto:hello@oshizambianow.com" class="contact-method">
+              <div class="cm-icon cm-orange">✉</div>
+              <div class="cm-text">
+                <div class="cm-label">Email</div>
+                <div class="cm-value">hello@oshizambianow.com</div>
+              </div>
+            </a>
+            <div class="contact-method" style="cursor:default">
+              <div class="cm-icon cm-red">📍</div>
+              <div class="cm-text">
+                <div class="cm-label">Based In</div>
+                <div class="cm-value">Lusaka, Zambia</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:40px; padding:24px; border:1px solid var(--border-subtle);">
+            <p style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--green-light);margin-bottom:12px">Response Time</p>
+            <p style="font-size:0.84rem;color:rgba(255,255,255,0.88);line-height:1.7">We respond to all enquiries within <strong style="color:var(--text)">24 hours</strong>. For urgent requests, WhatsApp is the fastest way to reach us.</p>
+          </div>
+        </div>
+
+        <!-- Right: form -->
+        <div class="contact-form">
+          <div id="form-wrap">
+            <div class="form-row">
+              <div class="form-group">
+                <label data-key="form_name">Full Name</label>
+                <input type="text" placeholder="Your full name">
+              </div>
+              <div class="form-group">
+                <label data-key="form_email">Email Address</label>
+                <input type="email" placeholder="your@email.com">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label data-key="form_country">Country</label>
+                <select>
+                  <option value="">Select your country</option>
+                  <option>Netherlands</option>
+                  <option>Germany</option>
+                  <option>France</option>
+                  <option>Belgium</option>
+                  <option>United Kingdom</option>
+                  <option>United States</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label data-key="form_people">Number of Travellers</label>
+                <select>
+                  <option value="">Select</option>
+                  <option>1</option><option>2</option><option>3–4</option>
+                  <option>5–6</option><option>7+</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-key="form_dates">Preferred Travel Dates</label>
+              <input type="text" placeholder="e.g. August 2025 or flexible">
+            </div>
+            <div class="form-group">
+              <label data-key="form_parks">Destinations of Interest</label>
+              <div class="form-checkboxes">
+                <label class="check-item"><input type="checkbox"><span data-key="footer_dest_vic">Victoria Falls</span></label>
+                <label class="check-item"><input type="checkbox"><span data-key="footer_dest_luangwa">South Luangwa</span></label>
+                <label class="check-item"><input type="checkbox"><span data-key="footer_dest_zambezi">Lower Zambezi</span></label>
+                <label class="check-item"><input type="checkbox"><span data-key="footer_dest_custom">Custom Multi-Park</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-key="form_message">Tell us about your dream safari</label>
+              <textarea placeholder="Share your wishes, interests, any special requirements..."></textarea>
+            </div>
+            <div class="form-submit-row">
+              <button class="btn-primary" onclick="submitForm()" data-key="form_submit">Send Enquiry</button>
+              <span class="form-note" data-key="contact_or">Or reach us directly via WhatsApp</span>
+            </div>
+          </div>
+          <div class="form-success" id="form-success">
+            <h3>🌿 Safari Enquiry Received!</h3>
+            <p>Thank you for reaching out. We will be in touch within 24 hours to start planning your Zambia journey.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">Oshi <span>Zambia</span> Now</a>
+        <p data-key="footer_tagline">The Interior of Africa · Experienced Now</p>
+        
+      </div>
+      <div class="footer-col"><h4 data-key="footer_col1">Quick Links</h4><ul>
+        <li><a href="index.html" data-key="footer_link_home">Home</a></li>
+        <li><a href="destinations.html" data-key="footer_link_destinations">Destinations</a></li>
+        <li><a href="story.html" data-key="footer_link_story">Our Story</a></li>
+        <li><a href="faq.html" data-key="footer_link_faq">FAQ</a></li>
+        <li><a href="travel-info.html" data-key="footer_link_travel">Travel Info</a></li>
+      </ul></div>
+      <div class="footer-col"><h4 data-key="footer_col2">Destinations</h4><ul>
+        <li><a href="destinations.html#victoria-falls" data-key="footer_dest_vic">Victoria Falls</a></li>
+        <li><a href="destinations.html#south-luangwa" data-key="footer_dest_luangwa">South Luangwa</a></li>
+        <li><a href="destinations.html#lower-zambezi" data-key="footer_dest_zambezi">Lower Zambezi</a></li>
+      </ul></div>
+      <div class="footer-col"><h4 data-key="footer_col3">Get In Touch</h4>
+        <div class="footer-contact"><p><a href="mailto:hello@oshizambianow.com">hello@oshizambianow.com</a></p><p style="margin-top:8px"><a href="https://wa.me/260000000000">WhatsApp</a></p></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-key="footer_copy">© 2026 Oshi Zambia Now Travel.</span>
+      <div class="footer-socials">
+  <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4.5"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+  </a>
+  <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  </a>
+  <a href="https://wa.me/260000000000" target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.926l6.227-1.632A11.935 11.935 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.893 0-3.659-.523-5.168-1.432l-.371-.22-3.844 1.008 1.027-3.748-.242-.386A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+    </svg>
+  </a>
+</div>
+    </div>
+  </div>
+</footer>
+<div id="lang-toast"></div>
+<script src="main.js"></script>
+<script>
+function submitForm() {
+  document.getElementById('form-wrap').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+</script>
+</body>
+</html>
